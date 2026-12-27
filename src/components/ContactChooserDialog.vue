@@ -20,7 +20,14 @@
           class="chooser-btn"
           @click="openWhatsapp(c)"
         />
-        <q-btn flat no-caps color="grey-8" icon="mail_outline" label="Lieber per E-Mail" @click="openMail" />
+        <q-btn
+          flat
+          no-caps
+          color="grey-8"
+          icon="mail_outline"
+          label="Lieber per E-Mail"
+          @click="openMail"
+        />
       </div>
 
       <div class="text-right q-mt-sm">
@@ -31,7 +38,12 @@
 </template>
 
 <script setup lang="ts">
-import { contacts, email } from 'src/config/contact';
+import { contacts } from 'src/config/contact';
+import {
+  openMail as mail,
+  openWhatsapp as whatsapp,
+  type Contact,
+} from 'src/composables/contactLinks';
 
 const props = defineProps<{
   modelValue: boolean;
@@ -43,21 +55,12 @@ const props = defineProps<{
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 
 function openMail() {
-  const subject = encodeURIComponent(props.subject ?? 'Anfrage über lumiakreativ.de');
-  const names = contacts.map((c) => c.name).join(' und ');
-  const body = encodeURIComponent(`Hallo ${names},\n${props.message}`);
-  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  mail(props.message, props.subject);
   emit('update:modelValue', false);
 }
 
-function openWhatsapp(contact: { name: string; whatsapp: string }) {
-  // Solange keine gültige Nummer eingetragen ist, auf E-Mail ausweichen.
-  if (!/^\d{8,15}$/.test(contact.whatsapp)) {
-    openMail();
-    return;
-  }
-  const text = encodeURIComponent(`Hey ${contact.name},\n${props.message}`);
-  window.open(`https://wa.me/${contact.whatsapp}?text=${text}`, '_blank', 'noopener');
+function openWhatsapp(contact: Contact) {
+  whatsapp(contact, props.message, props.subject);
   emit('update:modelValue', false);
 }
 </script>
