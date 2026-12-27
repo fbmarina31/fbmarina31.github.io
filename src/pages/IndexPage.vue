@@ -3,11 +3,11 @@
     <!-- Einstieg -->
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Handgemacht in Hüttlingen</p>
         <h1 class="hero-title">Geschenke mit Herz, gern personalisiert</h1>
         <p class="hero-sub">
-          Betondeko, Türkränze aus Trockenblumen, Kerzen und gelaserte Holzschilder. Mit Namen,
-          Datum oder deinem Wunschtext machen wir daraus etwas ganz Persönliches.
+          Betondeko, Türkränze aus Trockenblumen, Kerzen und Holzarbeiten mit Lasercut und
+          Lasergravur, von Deko bis Geschenk. Mit Namen, Datum oder deinem Wunschtext machen wir
+          daraus etwas ganz Persönliches.
         </p>
         <div class="hero-actions">
           <q-btn
@@ -266,14 +266,6 @@ onMounted(async () => {
 .hero-text {
   display: grid;
   gap: 12px;
-}
-.eyebrow {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lumia-muted);
 }
 .hero-title {
   margin: 0;
