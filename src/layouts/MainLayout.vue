@@ -27,6 +27,7 @@
 
       <q-page-container>
         <router-view />
+        <WishlistButton />
       </q-page-container>
 
       <q-footer class="bg-grey-3">
@@ -43,4 +44,5 @@
 </template>
 
 <script setup lang="ts">
+import WishlistButton from 'components/WishlistButton.vue';
 </script>

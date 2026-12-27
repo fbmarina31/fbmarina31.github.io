@@ -9,13 +9,14 @@
       <q-card
         flat
         bordered
-        style="width: 150px; height: 400px"
+        class="column"
+        style="width: 150px; min-height: 400px"
         v-for="product in filteredProducts"
-        :key="product.id"
+        :key="productKey(product)"
       >
       <q-carousel
   v-if="product.images && product.images.length > 1"
-  v-model="carouselModel[product.id]"
+  v-model="carouselModel[productKey(product)]"
   arrows
   control-color="grey-9"
   infinite
@@ -68,6 +69,28 @@
             </div>
           </q-item-section>
         </q-list>
+        <q-space />
+        <div class="row no-wrap items-center q-pa-xs">
+          <q-btn
+            flat
+            round
+            dense
+            :icon="wishlist.has(productKey(product)) ? 'favorite' : 'favorite_border'"
+            :color="wishlist.has(productKey(product)) ? 'pink-6' : 'grey-7'"
+            @click="wishlist.toggle(product)"
+          >
+            <q-tooltip>{{ wishlist.has(productKey(product)) ? 'Von Merkliste entfernen' : 'Merken' }}</q-tooltip>
+          </q-btn>
+          <q-btn
+            unelevated
+            dense
+            no-caps
+            color="green-8"
+            label="Anfragen"
+            class="col q-ml-xs"
+            @click="inquire(product)"
+          />
+        </div>
       </q-card>
     </div>
 
@@ -127,16 +150,23 @@
   </q-card>
 </q-dialog>
 
+    <ContactChooserDialog
+      v-model="chooserOpen"
+      :message="inquiryMessage"
+      :subject="inquirySubject"
+    />
   </q-page>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import ContactChooserDialog from 'components/ContactChooserDialog.vue';
+import { productKey, productLine, useWishlist } from 'src/composables/useWishlist';
 
 interface Product {
   id: string;
   title: string;
-  price: number;
+  price: number | string;
   size: string;
   description: string;
   image: string;            // Default image
@@ -163,11 +193,24 @@ onMounted(async () => {
 
       // Setze Default-Image für Carousel (damit gleich angezeigt wird)
       data.products.forEach((product: Product) => {
-        carouselModel.value[product.id] = product.image;
+        carouselModel.value[productKey(product)] = product.image;
       });
     });
 });
 
+
+const wishlist = useWishlist();
+
+const chooserOpen = ref(false);
+const inquiryMessage = ref('');
+const inquirySubject = ref('');
+function inquire(product: Product) {
+  inquiryMessage.value =
+    `Hallo LuMia kreativ,\nich interessiere mich für:\n${productLine(product)}\n\n` +
+    'Wünsche / Personalisierung:\n';
+  inquirySubject.value = `Anfrage Nr. ${product.id} – lumiakreativ.de`;
+  chooserOpen.value = true;
+}
 
 const dialogImages = ref<string[]>([]);
 const dialogImage = ref<string | undefined>();

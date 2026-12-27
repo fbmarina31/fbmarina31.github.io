@@ -43,7 +43,17 @@
         <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
       </p>
 
-      <h2 class="text-h6">4. Kontaktaufnahme per E-Mail, Telefon oder WhatsApp</h2>
+      <h2 class="text-h6">4. Merkliste (lokale Speicherung im Browser)</h2>
+      <p>
+        Wenn Sie Produkte auf die Merkliste setzen, wird diese Auswahl ausschließlich lokal im
+        Speicher Ihres Browsers (Local Storage) abgelegt, damit sie beim nächsten Besuch noch
+        vorhanden ist. Die Daten werden nicht an uns oder Dritte übertragen. Die Speicherung ist für
+        die von Ihnen ausdrücklich gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2
+        TDDDG). Sie können die Merkliste jederzeit über „Merkliste leeren“ oder durch Löschen der
+        Websitedaten in Ihrem Browser entfernen.
+      </p>
+
+      <h2 class="text-h6">5. Kontaktaufnahme per E-Mail, Telefon oder WhatsApp</h2>
       <p>
         Wenn Sie uns per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeiten wir die von Ihnen
         mitgeteilten Daten (z. B. Name, Kontaktdaten, Inhalt Ihrer Anfrage, ggf. Wünsche zur
@@ -64,7 +74,7 @@
         keine gesetzlichen Aufbewahrungspflichten (z. B. für Rechnungen) entgegenstehen.
       </p>
 
-      <h2 class="text-h6">5. Links zu Instagram und Etsy</h2>
+      <h2 class="text-h6">6. Links zu Instagram und Etsy</h2>
       <p>
         Auf unserer Website befinden sich einfache Links zu unseren Auftritten bei Instagram und
         Etsy. Es handelt sich nicht um eingebettete Inhalte oder Plugins: Beim Besuch unserer Seite
@@ -73,7 +83,7 @@
         Anbieters.
       </p>
 
-      <h2 class="text-h6">6. Ihre Rechte</h2>
+      <h2 class="text-h6">7. Ihre Rechte</h2>
       <p>Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf</p>
       <ul>
         <li>Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO),</li>
@@ -92,7 +102,7 @@
         Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg.
       </p>
 
-      <h2 class="text-h6">7. SSL- bzw. TLS-Verschlüsselung</h2>
+      <h2 class="text-h6">8. SSL- bzw. TLS-Verschlüsselung</h2>
       <p>
         Diese Website nutzt eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung
         erkennen Sie an „https://“ und dem Schloss-Symbol in der Adresszeile Ihres Browsers.
