@@ -16,7 +16,7 @@
     <section class="story">
       <h2 class="section-title">Unsere Geschichte</h2>
       <p>
-        Wir haben uns vor 6 Jahren bei der Arbeit kennengelernt und schnell gemerkt, dass wir sehr
+        Wir haben uns vor einigen Jahren bei der Arbeit kennengelernt und schnell gemerkt, dass wir sehr
         viele Interessen und Hobbys teilen.
       </p>
       <p>
