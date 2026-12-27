@@ -11,3 +11,7 @@ export const contacts = [
 ];
 
 export const email = 'lumiakreativ@gmail.com';
+
+// Links zu euren anderen Auftritten (leer lassen = Button wird nicht angezeigt)
+export const instagramUrl = 'https://www.instagram.com/lumia_kreativ/';
+export const etsyUrl = 'https://www.etsy.com/de/shop/LuMiaKreativ';

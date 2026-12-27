@@ -48,6 +48,10 @@
       <div class="q-pa-md text-center">
         <div>Raaf und Hochstatter GbR · Pfarrgasse 6 · 73460 Hüttlingen</div>
         <div class="q-mt-xs">
+          <a :href="instagramUrl" target="_blank" rel="noopener">Instagram</a>
+          ·
+          <a :href="etsyUrl" target="_blank" rel="noopener">Etsy</a>
+          ·
           <router-link to="/impressum">Impressum</router-link>
           ·
           <router-link to="/datenschutz">Datenschutz</router-link>
@@ -59,6 +63,7 @@
 
 <script setup lang="ts">
 import WishlistButton from 'components/WishlistButton.vue';
+import { etsyUrl, instagramUrl } from 'src/config/contact';
 </script>
 
 <style scoped lang="scss">
