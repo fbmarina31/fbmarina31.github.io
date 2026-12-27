@@ -5,8 +5,8 @@
       <div class="hero-text">
         <h1 class="hero-title">Geschenke mit Herz, gern personalisiert</h1>
         <p class="hero-sub">
-          Betondeko, Türkränze aus Trockenblumen, Kerzen und Holzarbeiten mit Lasercut und
-          Lasergravur, von Deko bis Geschenk. Mit Namen, Datum oder deinem Wunschtext machen wir
+          Betondeko, Türkränze aus Trockenblumen sowie Lasercut- und Lasergravur-Arbeiten, von
+          Deko bis Geschenk. Mit Namen, Datum oder deinem Wunschtext machen wir
           daraus etwas ganz Persönliches.
         </p>
         <div class="hero-actions">
