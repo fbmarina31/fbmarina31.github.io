@@ -254,13 +254,10 @@ onMounted(async () => {
     display: block;
     width: 100%;
     max-width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1; // Foto ist quadratisch – so wird nichts abgeschnitten
     object-fit: cover;
     border-radius: 12px;
     background: var(--lumia-beige);
-    @media (min-width: 800px) {
-      aspect-ratio: 1 / 1;
-    }
   }
 }
 .hero-text {
