@@ -1,6 +1,9 @@
 <template>
   <q-page padding>
     <div class="q-pa-md text-weight-light">Interesse an unseren Produkten? <br> Kontaktiere uns gerne über unsere Kontaktoptionen.</div>
+    <div class="q-px-md text-caption text-grey-7">
+      Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.
+    </div>
     <q-select class="q-pl-md q-pt-sm" borderless v-model="selectedCategory" :options="categories" label="Kategorie" style="width: 335px;" />
     <div class="q-pa-md row items-start q-gutter-md">
       <q-card

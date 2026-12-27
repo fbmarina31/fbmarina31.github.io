@@ -30,11 +30,13 @@
       </q-page-container>
 
       <q-footer class="bg-grey-3">
-        <q-toolbar>
-          <q-toolbar-title class="text-caption text-grey-8 text-right"
-            >Raaf und Hochstatter GbR I Pfarrgasse 6 I 73460 Hüttlingen</q-toolbar-title
-          >
-        </q-toolbar>
+        <div class="text-caption text-grey-8 text-center q-pa-sm">
+          Raaf und Hochstatter GbR · Pfarrgasse 6 · 73460 Hüttlingen
+          <br />
+          <router-link to="/impressum" class="text-grey-8">Impressum</router-link>
+          ·
+          <router-link to="/datenschutz" class="text-grey-8">Datenschutz</router-link>
+        </div>
       </q-footer>
     </q-layout>
   </div>
