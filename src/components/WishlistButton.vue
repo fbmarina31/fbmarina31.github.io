@@ -1,7 +1,7 @@
 <template>
   <q-page-sticky v-if="count > 0" position="bottom-right" :offset="[16, 16]">
-    <q-btn round size="lg" color="pink-6" icon="favorite" @click="open = true">
-      <q-badge color="grey-9" floating rounded>{{ count }}</q-badge>
+    <q-btn round size="lg" color="grey-9" icon="favorite" @click="open = true">
+      <q-badge color="pink-4" floating rounded>{{ count }}</q-badge>
       <q-tooltip>Merkliste</q-tooltip>
     </q-btn>
   </q-page-sticky>
@@ -40,8 +40,9 @@
           unelevated
           no-caps
           size="lg"
-          color="green-8"
+          color="grey-9"
           icon="send"
+          style="border-radius: 8px"
           label="Merkliste anfragen"
           @click="chooserOpen = true"
         />
@@ -68,7 +69,7 @@ const chooserOpen = ref(false);
 
 const message = computed(
   () =>
-    'Hallo LuMia kreativ,\nich interessiere mich für folgende Produkte:\n\n' +
+    'ich interessiere mich für folgende Produkte:\n\n' +
     items.value.map((i) => `• ${productLine(i)}`).join('\n') +
     '\n\nWünsche / Personalisierung:\n',
 );

@@ -6,8 +6,8 @@
 // Solange hier noch der Platzhalter steht, wird statt WhatsApp eine E-Mail geöffnet.
 
 export const contacts = [
-  { name: 'Franzi', whatsapp: 'NUMMER_FRANZI' },
-  { name: 'Fabienne', whatsapp: 'NUMMER_FABIENNE' },
+  { name: 'Franzi', whatsapp: '491604715319' },
+  { name: 'Fabienne', whatsapp: '4915164657755' },
 ];
 
 export const email = 'lumiakreativ@gmail.com';

@@ -11,15 +11,16 @@
         <q-btn
           v-for="c in contacts"
           :key="c.name"
-          unelevated
+          outline
           no-caps
           size="lg"
-          color="green-8"
-          icon="chat"
+          color="grey-9"
+          icon="chat_bubble_outline"
           :label="c.name"
-          @click="openWhatsapp(c.whatsapp)"
+          class="chooser-btn"
+          @click="openWhatsapp(c)"
         />
-        <q-btn flat no-caps color="grey-8" icon="mail" label="Lieber per E-Mail" @click="openMail" />
+        <q-btn flat no-caps color="grey-8" icon="mail_outline" label="Lieber per E-Mail" @click="openMail" />
       </div>
 
       <div class="text-right q-mt-sm">
@@ -34,6 +35,7 @@ import { contacts, email } from 'src/config/contact';
 
 const props = defineProps<{
   modelValue: boolean;
+  /** Nachrichtentext ohne Begrüßung – die wird je nach Empfänger ergänzt. */
   message: string;
   subject?: string;
 }>();
@@ -42,18 +44,20 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 
 function openMail() {
   const subject = encodeURIComponent(props.subject ?? 'Anfrage über lumiakreativ.de');
-  const body = encodeURIComponent(props.message);
+  const names = contacts.map((c) => c.name).join(' und ');
+  const body = encodeURIComponent(`Hallo ${names},\n${props.message}`);
   window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
   emit('update:modelValue', false);
 }
 
-function openWhatsapp(number: string) {
+function openWhatsapp(contact: { name: string; whatsapp: string }) {
   // Solange keine gültige Nummer eingetragen ist, auf E-Mail ausweichen.
-  if (!/^\d{8,15}$/.test(number)) {
+  if (!/^\d{8,15}$/.test(contact.whatsapp)) {
     openMail();
     return;
   }
-  window.open(`https://wa.me/${number}?text=${encodeURIComponent(props.message)}`, '_blank', 'noopener');
+  const text = encodeURIComponent(`Hey ${contact.name},\n${props.message}`);
+  window.open(`https://wa.me/${contact.whatsapp}?text=${text}`, '_blank', 'noopener');
   emit('update:modelValue', false);
 }
 </script>
@@ -62,5 +66,9 @@ function openWhatsapp(number: string) {
 .chooser {
   width: 90vw;
   max-width: 380px;
+  border-radius: 12px;
+}
+.chooser-btn {
+  border-radius: 8px;
 }
 </style>

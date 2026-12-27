@@ -82,12 +82,13 @@
             <q-tooltip>{{ wishlist.has(productKey(product)) ? 'Von Merkliste entfernen' : 'Merken' }}</q-tooltip>
           </q-btn>
           <q-btn
-            unelevated
+            outline
             dense
             no-caps
-            color="green-8"
+            color="grey-9"
             label="Anfragen"
             class="col q-ml-xs"
+            style="border-radius: 6px"
             @click="inquire(product)"
           />
         </div>
@@ -206,7 +207,7 @@ const inquiryMessage = ref('');
 const inquirySubject = ref('');
 function inquire(product: Product) {
   inquiryMessage.value =
-    `Hallo LuMia kreativ,\nich interessiere mich für:\n${productLine(product)}\n\n` +
+    `ich interessiere mich für:\n${productLine(product)}\n\n` +
     'Wünsche / Personalisierung:\n';
   inquirySubject.value = `Anfrage Nr. ${product.id} – lumiakreativ.de`;
   chooserOpen.value = true;
