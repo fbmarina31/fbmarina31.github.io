@@ -90,6 +90,7 @@
     <q-dialog
       :model-value="!!detail"
       :maximized="$q.screen.lt.sm"
+      no-route-dismiss
       transition-show="slide-up"
       transition-hide="slide-down"
       @hide="closeDetail"
