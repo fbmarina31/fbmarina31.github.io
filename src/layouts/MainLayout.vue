@@ -3,7 +3,7 @@
     <q-header class="site-header">
       <div class="head-row">
         <router-link to="/home" aria-label="Startseite">
-          <img src="/logo/logo_mit_Beschreibung.png" alt="LuMia kreativ" class="logo" />
+          <img src="/logo/logo.png" alt="LuMia kreativ" class="logo" />
         </router-link>
         <div class="head-icons">
           <q-btn flat round type="a" href="mailto:lumiakreativ@gmail.com" aria-label="E-Mail">
@@ -81,10 +81,10 @@ import { etsyUrl, instagramUrl } from 'src/config/contact';
 }
 .logo {
   display: block;
-  width: 130px;
+  width: 100px;
   height: auto;
   @media (min-width: 600px) {
-    width: 160px;
+    width: 130px;
   }
 }
 .head-icons {
