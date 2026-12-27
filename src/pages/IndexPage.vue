@@ -191,6 +191,7 @@ const tiles: { title: string; cats: string[]; image?: string }[] = [
   {
     title: 'Für Zuhause',
     cats: ['Kerzenhalter', 'Vasen', 'Teller, Schalen und Töpfe', 'Häuser'],
+    image: '/images/image_VA2.jpg',
   },
   { title: 'Trauer', cats: ['Trauer'] },
 ];
@@ -383,7 +384,7 @@ onMounted(async () => {
 }
 .tile {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1; // Produktfotos sind quadratisch – nichts abschneiden
   max-width: 100%;
   border-radius: 12px;
   overflow: hidden;
