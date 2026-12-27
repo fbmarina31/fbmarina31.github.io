@@ -2,7 +2,7 @@
   <q-page>
     <div class="row justify-center">
   <div class="q-pa-md">
-    <div class="text-h2 q-pa-xs text-grey-9 text-center	">Herzlich Willkommen<br> bei LuMia kreativ  </div>
+    <div class="page-title q-pa-xs text-primary text-center	">Herzlich Willkommen<br> bei LuMia kreativ  </div>
   <div>
     <div class="q-pa-md q-ma-sm row justify-center">
     <q-carousel
@@ -11,7 +11,7 @@
       v-model="slide"
       arrows
       navigation
-      control-color="grey-9"
+      control-color="primary"
       infinite
       style="height: 340px; width: 340px;"
     >
@@ -22,7 +22,7 @@
     </q-carousel>
   </div>
   </div>
-  <div class="text-subtitle1 q-pa-xs text-grey-9 text-center q-px-md">   Du bist auf der Suche nach einer Kleinigkeit für dich oder zum verschenken? Dann wirst du
+  <div class="text-subtitle1 q-pa-xs text-primary text-center q-px-md">   Du bist auf der Suche nach einer Kleinigkeit für dich oder zum verschenken? Dann wirst du
       hoffentlich bei uns fündig.<br> Gerne erstellen und personalisieren wir auch etwas nach deinen Wünschen. <br><br>
       Melde Dich gerne bei uns über die oben rechts aufgeführten Kontaktmöglichkeiten.</div>
   </div>

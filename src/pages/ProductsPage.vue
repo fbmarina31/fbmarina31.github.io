@@ -1,7 +1,7 @@
 <template>
   <q-page class="products-page">
     <div class="page-inner">
-      <div class="q-px-md q-pt-md text-body2 text-grey-8">
+      <div class="q-px-md q-pt-md text-body2 text-muted">
         Etwas gefunden? Tippe auf <b>Anfragen</b> oder sammle mehrere Produkte mit dem
         <q-icon name="favorite_border" /> auf deiner Merkliste.
       </div>
@@ -22,7 +22,7 @@
       </div>
 
       <!-- Kategorien -->
-      <div v-show="!searchActive" class="chips q-px-md q-py-sm">
+      <div v-show="!searchActive" ref="chipsEl" class="chips q-px-md q-py-sm">
         <button
           v-for="cat in categories"
           :key="cat"
@@ -35,7 +35,7 @@
         </button>
       </div>
 
-      <div class="q-px-md q-pb-sm text-caption text-grey-7">
+      <div class="q-px-md q-pb-sm text-caption text-muted">
         <template v-if="searchActive">
           {{ filteredProducts.length }} Treffer für „{{ search }}“
         </template>
@@ -73,7 +73,7 @@
             outline
             dense
             no-caps
-            color="grey-9"
+            color="primary"
             label="Anfragen"
             class="inquire"
             @click="inquire(product)"
@@ -81,7 +81,7 @@
         </div>
       </div>
 
-      <div v-if="loaded && filteredProducts.length === 0" class="text-center text-grey-7 q-pa-xl">
+      <div v-if="loaded && filteredProducts.length === 0" class="text-center text-muted q-pa-xl">
         Leider nichts gefunden. Schreib uns trotzdem gern – vieles fertigen wir auch auf Wunsch an.
       </div>
     </div>
@@ -105,7 +105,7 @@
             infinite
             arrows
             navigation
-            control-color="grey-9"
+            control-color="primary"
             class="detail-carousel"
           >
             <q-carousel-slide
@@ -128,19 +128,19 @@
         </div>
 
         <q-card-section>
-          <div class="text-h6 text-grey-9">{{ detail.title.trim() }}</div>
+          <div class="text-h6 text-primary">{{ detail.title.trim() }}</div>
           <div class="row items-baseline justify-between q-mt-xs">
-            <span class="text-grey-7">Nr. {{ detail.id }}</span>
-            <span class="text-h6 text-grey-9">{{ formatPrice(detail.price) }}</span>
+            <span class="text-muted">Nr. {{ detail.id }}</span>
+            <span class="text-h6 text-primary">{{ formatPrice(detail.price) }}</span>
           </div>
 
           <q-list dense class="q-mt-md">
             <q-item v-if="detail.size" class="q-px-none">
-              <q-item-section class="text-grey-7 label">Maße</q-item-section>
+              <q-item-section class="text-muted label">Maße</q-item-section>
               <q-item-section>{{ detail.size }} cm</q-item-section>
             </q-item>
             <q-item v-if="detail.description" class="q-px-none">
-              <q-item-section class="text-grey-7 label">Beschreibung</q-item-section>
+              <q-item-section class="text-muted label">Beschreibung</q-item-section>
               <q-item-section>{{ detail.description }}</q-item-section>
             </q-item>
           </q-list>
@@ -151,7 +151,7 @@
             unelevated
             no-caps
             size="lg"
-            color="grey-9"
+            color="primary"
             label="Anfragen"
             icon="chat_bubble_outline"
             class="rounded"
@@ -161,7 +161,7 @@
             <q-btn
               outline
               no-caps
-              color="grey-9"
+              color="primary"
               class="col rounded"
               :icon="wishlist.has(productKey(detail)) ? 'favorite' : 'favorite_border'"
               :label="wishlist.has(productKey(detail)) ? 'Gemerkt' : 'Merken'"
@@ -170,7 +170,7 @@
             <q-btn
               outline
               no-caps
-              color="grey-9"
+              color="primary"
               class="col rounded"
               icon="share"
               label="Teilen"
@@ -190,7 +190,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { copyToClipboard, useQuasar } from 'quasar';
 import ContactChooserDialog from 'components/ContactChooserDialog.vue';
@@ -217,6 +217,7 @@ const categories = ref<string[]>([]);
 const selectedCategory = ref<string>('');
 const search = ref<string | null>('');
 const loaded = ref(false);
+const chipsEl = ref<HTMLElement | null>(null);
 
 const searchActive = computed(() => (search.value ?? '').trim().length > 0);
 
@@ -291,9 +292,9 @@ async function share(p: Product) {
   }
   try {
     await copyToClipboard(url);
-    $q.notify({ message: 'Link kopiert', color: 'grey-9', timeout: 1500 });
+    $q.notify({ message: 'Link kopiert', color: 'primary', timeout: 1500 });
   } catch {
-    $q.notify({ message: url, color: 'grey-9', timeout: 5000 });
+    $q.notify({ message: url, color: 'primary', timeout: 5000 });
   }
 }
 
@@ -334,6 +335,16 @@ onMounted(async () => {
   selectedCategory.value = categories.value.includes(kat) ? kat : data.defaultCategory;
   loaded.value = true;
 
+  // Aktive Kategorie in der wischbaren Leiste sichtbar machen
+  await nextTick();
+  await document.fonts?.ready; // erst messen, wenn Jost geladen ist (ändert die Chip-Breiten)
+  const active = chipsEl.value?.querySelector<HTMLElement>('.chip.active');
+  if (chipsEl.value && active) {
+    const offset =
+      active.getBoundingClientRect().left - chipsEl.value.getBoundingClientRect().left - 16;
+    chipsEl.value.scrollLeft += offset;
+  }
+
   const nr = route.query.nr;
   if (typeof nr === 'string') {
     const p = products.value.find((x) => x.id === nr);
@@ -369,9 +380,9 @@ onMounted(async () => {
 }
 .chip {
   flex: 0 0 auto;
-  border: 1px solid #bdbdbd;
-  background: #fff;
-  color: #424242;
+  border: 1px solid var(--lumia-line);
+  background: var(--lumia-white);
+  color: var(--lumia-text);
   border-radius: 999px;
   padding: 6px 14px;
   font: inherit;
@@ -379,8 +390,8 @@ onMounted(async () => {
   cursor: pointer;
   white-space: nowrap;
   &.active {
-    background: #212121;
-    border-color: #212121;
+    background: var(--lumia-text);
+    border-color: var(--lumia-text);
     color: #fff;
   }
 }
@@ -406,7 +417,7 @@ onMounted(async () => {
   aspect-ratio: 1 / 1;
   border-radius: 10px;
   overflow: hidden;
-  background: #eeeeee;
+  background: var(--lumia-beige);
   cursor: pointer;
   img {
     width: 100%;
@@ -448,7 +459,7 @@ onMounted(async () => {
 }
 .title {
   font-weight: 500;
-  color: #212121;
+  color: var(--lumia-text);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -458,11 +469,11 @@ onMounted(async () => {
 }
 .nr {
   font-size: 12px;
-  color: #757575;
+  color: var(--lumia-muted);
 }
 .price {
   font-weight: 700;
-  color: #212121;
+  color: var(--lumia-text);
   white-space: nowrap;
   margin-left: 8px;
 }
@@ -482,7 +493,7 @@ onMounted(async () => {
 .detail-media {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: #eeeeee;
+  background: var(--lumia-beige);
 }
 .detail-carousel,
 .detail-img {
@@ -490,7 +501,7 @@ onMounted(async () => {
   height: 100%;
 }
 .detail-carousel {
-  background: #eeeeee;
+  background: var(--lumia-beige);
 }
 .detail-img {
   object-fit: cover;

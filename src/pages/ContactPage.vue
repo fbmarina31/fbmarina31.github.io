@@ -1,7 +1,7 @@
 <template>
   <q-page>
     <div class="q-pa-md">
-      <div class="text-h2 q-pa-xs text-grey-9 text-center">Kontakt</div>
+      <div class="page-title q-pa-xs text-primary text-center">Kontakt</div>
       <div class="row justify-center">
         <q-btn flat dense type="a" href="mailto:lumiakreativ@gmail.com">
           <img src="/logo/Mail.png" alt="E-Mail" style="width: 35px" />
@@ -19,7 +19,7 @@
           <q-tooltip>Instagram</q-tooltip>
         </q-btn>
       </div>
-      <div class="text-subtitle1 text-grey-9 text-center q-mt-lg">
+      <div class="text-subtitle1 text-primary text-center q-mt-lg">
         Raaf und Hochstatter GbR<br />
         Pfarrgasse 6, 73460 Hüttlingen<br />
         Telefon: +49 (0) 7975 9699993<br />

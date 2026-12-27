@@ -2,8 +2,8 @@
   <q-page class="rowjustify-center">
     <div class="row justify-center">
   <div class="q-pa-md" style="width: 600px">
-    <div class="text-h2 q-pa-xs text-grey-9 text-center	">Über uns <br> </div>
-    <div class="text-subtitle1 q-pa-xs text-grey-9 text-center	">Hinter LuMia stecken Fabienne und Franzi, wir lieben es neue Dinge auszuprobieren, handwerklich und kreativ tätig zu sein.<br> <br>
+    <div class="page-title q-pa-xs text-primary text-center	">Über uns <br> </div>
+    <div class="text-subtitle1 q-pa-xs text-primary text-center	">Hinter LuMia stecken Fabienne und Franzi, wir lieben es neue Dinge auszuprobieren, handwerklich und kreativ tätig zu sein.<br> <br>
 Wir haben uns bei der Arbeit vor 6 Jahren kennen gelernt und schnell gemerkt, dass wir sehr viele Interessen und Hobbys teilen. <br> <br>
 Wir sind gerne kreativ und probieren neue Dinge aus. Hierzu gehört vor allem das betonieren von Dekoartikeln, aber auch vieles mehr. <br> <br>
 Oft haben wir bei der Arbeit darüber gescherzt und gemeint wir brauchen auch ein eigenes „Business“ wie wir es immer genannt haben. <br> <br>

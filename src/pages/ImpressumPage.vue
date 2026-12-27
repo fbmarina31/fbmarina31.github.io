@@ -1,6 +1,6 @@
 <template>
   <q-page class="row justify-center">
-    <div class="q-pa-md text-grey-9 legal-page">
+    <div class="q-pa-md text-primary legal-page">
       <h1 class="text-h4 q-mb-md">Impressum</h1>
 
       <h2 class="text-h6 q-mb-xs">Angaben gemäß § 5 DDG</h2>

@@ -1,7 +1,7 @@
 <template>
   <q-page-sticky v-if="count > 0" position="bottom-right" :offset="[16, 16]">
-    <q-btn round size="lg" color="grey-9" icon="favorite" @click="open = true">
-      <q-badge color="pink-4" floating rounded>{{ count }}</q-badge>
+    <q-btn round size="lg" color="primary" icon="favorite" @click="open = true">
+      <q-badge color="secondary" text-color="primary" floating rounded>{{ count }}</q-badge>
       <q-tooltip>Merkliste</q-tooltip>
     </q-btn>
   </q-page-sticky>
@@ -9,12 +9,12 @@
   <q-dialog v-model="open" position="bottom">
     <q-card class="wishlist">
       <q-card-section class="row items-center q-pb-none">
-        <div class="text-h6 text-grey-9">Deine Merkliste</div>
+        <div class="text-h6 text-primary">Deine Merkliste</div>
         <q-space />
         <q-btn flat round dense icon="close" v-close-popup />
       </q-card-section>
 
-      <q-card-section v-if="count === 0" class="text-grey-7">
+      <q-card-section v-if="count === 0" class="text-muted">
         Noch nichts gemerkt. Tippe bei einem Produkt auf das Herz.
       </q-card-section>
 
@@ -40,7 +40,7 @@
           unelevated
           no-caps
           size="lg"
-          color="grey-9"
+          color="primary"
           icon="send"
           style="border-radius: 8px"
           label="Merkliste anfragen"

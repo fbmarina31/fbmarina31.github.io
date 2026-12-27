@@ -1,8 +1,8 @@
 <template>
   <q-dialog :model-value="modelValue" @update:model-value="emit('update:modelValue', $event)">
     <q-card class="chooser q-pa-md">
-      <div class="text-h6 text-grey-9 q-mb-xs">Wem möchtest du schreiben?</div>
-      <div class="text-body2 text-grey-7 q-mb-md">
+      <div class="text-h6 text-primary q-mb-xs">Wem möchtest du schreiben?</div>
+      <div class="text-body2 text-muted q-mb-md">
         Wir öffnen WhatsApp mit einer vorbereiteten Nachricht. Du kannst sie vor dem Senden noch
         ergänzen, z. B. mit Namen oder Wünschen zur Personalisierung.
       </div>
@@ -14,7 +14,7 @@
           outline
           no-caps
           size="lg"
-          color="grey-9"
+          color="primary"
           icon="chat_bubble_outline"
           :label="c.name"
           class="chooser-btn"

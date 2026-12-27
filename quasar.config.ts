@@ -32,7 +32,7 @@ export default defineConfig((ctx) => {
       // 'line-awesome',
       // 'roboto-font-latin-ext', // this or either 'roboto-font', NEVER both!
 
-      'roboto-font', // optional, you are not bound to it
+      // 'roboto-font', // ersetzt durch Jost (@fontsource/jost, siehe app.scss)
       'material-icons', // optional, you are not bound to it
     ],
 

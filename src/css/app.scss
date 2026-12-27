@@ -1,1 +1,41 @@
-// app global css in SCSS form
+// Globale Styles
+
+// Schrift Jost – lokal ausgeliefert (kein Google-Fonts-Abruf)
+@import '@fontsource/jost/400.css';
+@import '@fontsource/jost/500.css';
+@import '@fontsource/jost/600.css';
+
+:root {
+  --lumia-white: #ffffff;
+  --lumia-beige: #f1ebe2;
+  --lumia-line: #e3dbd0;
+  --lumia-text: #333333;
+  --lumia-grey: #505050;
+  --lumia-muted: #8a8279;
+  --lumia-nav-text: #6b645c;
+}
+
+body {
+  background: var(--lumia-white);
+  color: var(--lumia-text);
+}
+
+a {
+  color: var(--lumia-text);
+}
+
+.text-muted {
+  color: var(--lumia-muted) !important;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  margin-block: 8px 12px;
+  @media (min-width: 600px) {
+    font-size: 34px;
+  }
+}
