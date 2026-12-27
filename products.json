@@ -1721,7 +1721,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 63,
+      "id": "90",
       "title": "Hase & Ü-EI ",
       "price": 6,
       "description": "Überraschungsei inklusive",
@@ -1729,7 +1729,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 64,
+      "id": "91",
       "title": "Kleine Schale mit Ei ",
       "price": 8,
       "description": "Dekoration inklusive",
@@ -1737,7 +1737,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 67,
+      "id": "94",
       "title": "Kerze in Eierbecher ",
       "price": 7,
       "description": "Wähle den Aufdruck der Kerze selbst aus",
@@ -1745,7 +1745,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 65,
+      "id": "92",
       "title": "Schale mit Hase ",
       "price": 14,
       "description": "Dekoration inklusive",
@@ -1753,7 +1753,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 66,
+      "id": "93",
       "title": "Schale mit Hasen ",
       "price": 16,
       "description": "Dekoration inklusive",
@@ -1761,7 +1761,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 59,
+      "id": "96",
       "title": "Set Hasenmädchen ",
       "price": 10,
       "description": "Wähle den Aufdruck der Kerze selbst aus",
@@ -1777,7 +1777,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 97,
+      "id": "97",
       "title": "Osteranhänger",
       "price": 4,
       "description": "Anhänger nach Wahl, personalisierbar",
@@ -1785,7 +1785,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 98,
+      "id": "98",
       "title": "Mini Hasen Halter",
       "price": 4,
       "description": "Inhalt wie abgebildet, Preis je Hase",
@@ -1809,7 +1809,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 99,
+      "id": "99",
       "title": "Hase in Schale",
       "price": 7,
       "description": "Inhalt wie abgebildet",
@@ -1841,7 +1841,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 68,
+      "id": "95",
       "title": "Anhänger Frohe Ostern",
       "price": 8,
       "description": "Für Tür oder Fenster",
@@ -1850,7 +1850,7 @@
       "categories": "Frühjahr und Ostern"
     },
     {
-      "id": 1,
+      "id": "T1",
       "title": "Türkranz",
       "price": 20,
       "description": "Band personalisierbar",
@@ -1859,7 +1859,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 2,
+      "id": "T2",
       "title": "Türkranz",
       "price": 20,
       "description": "Band personalisierbar",
@@ -1868,7 +1868,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 3,
+      "id": "T3",
       "title": "Türkranz",
       "price": 20,
       "description": "Band personalisierbar",
@@ -1877,7 +1877,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 4,
+      "id": "T4",
       "title": "Türkranz",
       "price": 20,
       "description": "Band personalisierbar",
@@ -1886,7 +1886,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 5,
+      "id": "T5",
       "title": "Türkranz",
       "price": 23,
       "description": "Band personalisierbar",
@@ -1895,7 +1895,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 6,
+      "id": "T6",
       "title": "Türkranz",
       "price": 23,
       "description": "Band personalisierbar",
@@ -1904,7 +1904,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 7,
+      "id": "T7",
       "title": "Türkranz",
       "price": 15,
       "description": "Band personalisierbar",
@@ -1913,7 +1913,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 8,
+      "id": "T8",
       "title": "Türkranz",
       "price": 17,
       "description": "Band personalisierbar",
@@ -1922,7 +1922,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 9,
+      "id": "T9",
       "title": "Türkranz",
       "price": 17,
       "description": "Band personalisierbar",
@@ -1931,7 +1931,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 10,
+      "id": "T10",
       "title": "Türkranz",
       "price": 17,
       "description": "Band personalisierbar",
@@ -1940,7 +1940,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 11,
+      "id": "T11",
       "title": "Türkranz",
       "price": 20,
       "description": "Band personalisierbar",
@@ -1949,7 +1949,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 12,
+      "id": "T12",
       "title": "Türkranz",
       "price": 20,
       "description": "Band personalisierbar",
@@ -1958,7 +1958,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 13,
+      "id": "T13",
       "title": "Türkranz",
       "price": 17,
       "description": "Band personalisierbar",
@@ -1967,7 +1967,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 14,
+      "id": "T14",
       "title": "Türkranz",
       "price": 13,
       "description": "Band personalisierbar",
@@ -1976,7 +1976,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 15,
+      "id": "T15",
       "title": "Türkranz",
       "price": 13,
       "description": "Band personalisierbar",
@@ -1985,7 +1985,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 16,
+      "id": "T16",
       "title": "Türkranz Holzring",
       "price": 22,
       "description": "Band personalisierbar",
@@ -1994,7 +1994,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 17,
+      "id": "T17",
       "title": "Türkranz Holzring",
       "price": 22,
       "description": "Band personalisierbar",
@@ -2003,7 +2003,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 18,
+      "id": "T18",
       "title": "Türkranz Holzring",
       "price": 22,
       "description": "Band personalisierbar",
@@ -2012,7 +2012,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 19,
+      "id": "T19",
       "title": "Türkranz Holzring",
       "price": 25,
       "description": "Band personalisierbar",
@@ -2021,7 +2021,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 20,
+      "id": "T20",
       "title": "Türkranz Holzring",
       "price": 22,
       "description": "Band personalisierbar",
@@ -2030,7 +2030,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 21,
+      "id": "T21",
       "title": "Türkranz Holzring",
       "price": 20,
       "description": "Band personalisierbar",
@@ -2039,7 +2039,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 22,
+      "id": "T22",
       "title": "Türkranz Holzring",
       "price": 10,
       "description": "Band personalisierbar",
@@ -2048,7 +2048,7 @@
       "categories": "Türkränze"
     },
     {
-      "id": 1,
+      "id": "MOM1",
       "title": "Türkranz Mama",
       "price": 20,
       "description": "Türkranz aus Holz",
@@ -2056,7 +2056,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 2,
+      "id": "MOM6",
       "title": "Kerze mit Aufdruck",
       "price": 4,
       "description": "Personalisierbar, Holzbox inkl., Preis je Kerze",
@@ -2064,7 +2064,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 3,
+      "id": "MOM4",
       "title": "Herz-Set",
       "price": 11,
       "description": "Wähle den Aufdruck der Kerze selbst aus,\nWähle dein Herz selbst aus, Holzbox ist inklusive",
@@ -2073,7 +2073,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 4,
+      "id": "MOM3",
       "title": "Herz-Set",
       "price": 14,
       "description": "Wähle den Aufdruck der Kerze selbst aus,\nHolzbox ist inklusive",
@@ -2081,7 +2081,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 5,
+      "id": "MOM8",
       "title": "Holzplatte mit Beschriftung",
       "price": 6,
       "description": "Personalisierbar, inkl. Trockenblumen",
@@ -2090,7 +2090,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 6,
+      "id": "MOM10",
       "title": "Schriftzug MAMA",
       "price": 8,
       "description": "Kerze personalisierbar ",
@@ -2098,7 +2098,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 7,
+      "id": "MOM7",
       "title": "Kerzenteller und Kerze",
       "price": 12,
       "description": "Kerze mit Aufdruck",
@@ -2106,7 +2106,7 @@
       "categories": "Muttertag"
     },
     {
-      "id": 8,
+      "id": "MOM2",
       "title": "Vase",
       "price": "7/8",
       "description": "inkl. Stecker und Trockenblumen",

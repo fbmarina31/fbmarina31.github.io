@@ -1,0 +1,3 @@
+const i=[{name:"Franzi",whatsapp:"491604715319"},{name:"Fabienne",whatsapp:"4915164657755"}],p="lumiakreativ@gmail.com",c="https://www.instagram.com/lumia_kreativ/",r="https://www.etsy.com/de/shop/LuMiaKreativ",o="Anfrage über lumiakreativ.de";function m(a="",n=o){const t=i.map(s=>s.name).join(" und "),e=encodeURIComponent(`Hallo ${t},
+${a}`);window.location.href=`mailto:${p}?subject=${encodeURIComponent(n)}&body=${e}`}function w(a,n="",t=o){if(!/^\d{8,15}$/.test(a.whatsapp)){m(n,t);return}const e=encodeURIComponent(`Hey ${a.name},
+${n}`);window.open(`https://wa.me/${a.whatsapp}?text=${e}`,"_blank","noopener")}export{p as a,m as b,i as c,r as e,c as i,w as o};
