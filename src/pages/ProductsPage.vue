@@ -22,22 +22,36 @@
       </div>
 
       <!-- Kategorien -->
-      <div v-show="!searchActive" ref="chipsEl" class="chips q-px-md q-py-sm">
-        <button
-          v-for="cat in categories"
-          :key="cat"
-          type="button"
-          class="chip"
-          :class="{ active: cat === selectedCategory }"
-          @click="selectCategory(cat)"
-        >
-          {{ cat }}
+      <div v-show="!searchActive" class="chip-bar q-py-sm">
+        <button type="button" class="chip chip-all" @click="catSheetOpen = true">
+          <q-icon name="tune" size="18px" />
+          Kategorien
+          <span v-if="selectedCategories.length" class="chip-count">
+            {{ selectedCategories.length }}
+          </span>
         </button>
+        <div ref="chipsEl" class="chips">
+          <button
+            v-for="cat in categories"
+            :key="cat"
+            type="button"
+            class="chip"
+            :class="{ active: isSelected(cat) }"
+            :aria-pressed="isSelected(cat)"
+            @click="toggleCategory(cat)"
+          >
+            <q-icon v-if="isSelected(cat)" name="check" size="16px" />
+            {{ cat }}
+          </button>
+        </div>
       </div>
 
       <div class="q-px-md q-pb-sm text-caption text-muted">
         <template v-if="searchActive">
           {{ filteredProducts.length }} Treffer für „{{ search }}“
+        </template>
+        <template v-else-if="selectedCategories.length === 0">
+          Alle {{ filteredProducts.length }} Produkte
         </template>
         <template v-else>{{ filteredProducts.length }} Produkte</template>
         · Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.
@@ -181,6 +195,54 @@
       </q-card>
     </q-dialog>
 
+    <!-- Alle Kategorien (Mehrfachauswahl) -->
+    <q-dialog v-model="catSheetOpen" position="bottom" no-route-dismiss>
+      <q-card class="cat-sheet">
+        <q-card-section class="row items-center q-pb-sm">
+          <div class="text-h6 text-primary">Kategorien</div>
+          <q-space />
+          <q-btn flat no-caps color="primary" label="Fertig" v-close-popup />
+        </q-card-section>
+        <div class="q-px-md q-pb-xs text-caption text-muted">
+          Du kannst mehrere Kategorien auswählen.
+        </div>
+
+        <q-list class="cat-list scroll">
+          <q-item v-for="cat in categories" :key="cat" v-ripple tag="label" dense>
+            <q-item-section side>
+              <q-checkbox
+                :model-value="isSelected(cat)"
+                color="primary"
+                @update:model-value="toggleCategory(cat, false)"
+              />
+            </q-item-section>
+            <q-item-section>{{ cat }}</q-item-section>
+            <q-item-section side class="text-muted">{{ categoryCounts[cat] ?? 0 }}</q-item-section>
+          </q-item>
+        </q-list>
+
+        <q-card-actions class="q-pa-md row no-wrap q-gutter-sm">
+          <q-btn
+            outline
+            no-caps
+            color="primary"
+            class="col rounded"
+            label="Zurücksetzen"
+            :disable="selectedCategories.length === 0"
+            @click="setCategories([])"
+          />
+          <q-btn
+            unelevated
+            no-caps
+            color="primary"
+            class="col rounded"
+            :label="`${filteredProducts.length} Produkte anzeigen`"
+            v-close-popup
+          />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
+
     <ContactChooserDialog
       v-model="chooserOpen"
       :message="inquiryMessage"
@@ -214,7 +276,8 @@ const wishlist = useWishlist();
 
 const products = ref<Product[]>([]);
 const categories = ref<string[]>([]);
-const selectedCategory = ref<string>('');
+const selectedCategories = ref<string[]>([]);
+const catSheetOpen = ref(false);
 const search = ref<string | null>('');
 const loaded = ref(false);
 const chipsEl = ref<HTMLElement | null>(null);
@@ -233,17 +296,49 @@ const filteredProducts = computed(() => {
       return terms.every((t) => haystack.includes(t));
     });
   }
-  return products.value.filter((p) => p.categories.includes(selectedCategory.value));
+  if (selectedCategories.value.length === 0) return products.value;
+  // Produkt erscheint, wenn es in mindestens einer der gewählten Kategorien ist
+  return products.value.filter((p) =>
+    selectedCategories.value.some((cat) => p.categories.includes(cat)),
+  );
+});
+
+const categoryCounts = computed(() => {
+  const counts: Record<string, number> = {};
+  for (const cat of categories.value) {
+    counts[cat] = products.value.filter((p) => p.categories.includes(cat)).length;
+  }
+  return counts;
 });
 
 function imagesOf(p: Product) {
   return p.images && p.images.length > 1 ? p.images : [p.image];
 }
 
-function selectCategory(cat: string) {
-  selectedCategory.value = cat;
-  void router.replace({ query: { ...route.query, kat: cat } });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+// ---------- Kategorien ----------
+// Trennzeichen in der Adresse: "|" (Kategorienamen enthalten selbst Kommas)
+const KAT_SEPARATOR = '|';
+
+function isSelected(cat: string) {
+  return selectedCategories.value.includes(cat);
+}
+
+function setCategories(cats: string[]) {
+  // Reihenfolge wie in der Kategorienliste
+  selectedCategories.value = categories.value.filter((c) => cats.includes(c));
+  // Leere Auswahl als "?kat=" speichern, damit "Alle" auch nach Neuladen erhalten bleibt
+  void router.replace({
+    query: { ...route.query, kat: selectedCategories.value.join(KAT_SEPARATOR) },
+  });
+}
+
+function toggleCategory(cat: string, scrollUp = true) {
+  setCategories(
+    isSelected(cat)
+      ? selectedCategories.value.filter((c) => c !== cat)
+      : [...selectedCategories.value, cat],
+  );
+  if (scrollUp) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ---------- Detailansicht ----------
@@ -331,8 +426,12 @@ onMounted(async () => {
   products.value = (data.products as Product[]).map((p) => ({ ...p, id: String(p.id) }));
   categories.value = data.categories;
 
-  const kat = typeof route.query.kat === 'string' ? route.query.kat : '';
-  selectedCategory.value = categories.value.includes(kat) ? kat : data.defaultCategory;
+  if (typeof route.query.kat === 'string') {
+    const fromUrl = route.query.kat.split(KAT_SEPARATOR);
+    selectedCategories.value = categories.value.filter((c) => fromUrl.includes(c));
+  } else {
+    selectedCategories.value = [data.defaultCategory];
+  }
   loaded.value = true;
 
   // Aktive Kategorie in der wischbaren Leiste sichtbar machen
@@ -341,7 +440,7 @@ onMounted(async () => {
   const active = chipsEl.value?.querySelector<HTMLElement>('.chip.active');
   if (chipsEl.value && active) {
     const offset =
-      active.getBoundingClientRect().left - chipsEl.value.getBoundingClientRect().left - 16;
+      active.getBoundingClientRect().left - chipsEl.value.getBoundingClientRect().left - 24;
     chipsEl.value.scrollLeft += offset;
   }
 
@@ -363,10 +462,22 @@ onMounted(async () => {
   max-width: 480px;
 }
 
-/* Kategorien als wischbare Leiste */
+/* Kategorien: fester Button links, daneben wischbare Leiste */
+.chip-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-left: 16px;
+  @media (min-width: 1024px) {
+    padding-right: 16px;
+  }
+}
 .chips {
+  flex: 1;
+  min-width: 0;
   display: flex;
   gap: 8px;
+  padding-right: 16px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -389,11 +500,40 @@ onMounted(async () => {
   font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   &.active {
     background: var(--lumia-text);
     border-color: var(--lumia-text);
     color: #fff;
   }
+}
+.chip-all {
+  background: var(--lumia-beige);
+  border-color: var(--lumia-beige);
+  font-weight: 500;
+}
+.chip-count {
+  background: var(--lumia-text);
+  color: #fff;
+  border-radius: 999px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  display: inline-grid;
+  place-items: center;
+  margin-left: 2px;
+}
+
+/* Kategorien-Fenster */
+.cat-sheet {
+  width: 100%;
+  max-width: 560px;
+}
+.cat-list {
+  max-height: 55vh;
 }
 
 /* Produktraster: 2 Spalten auf dem Handy, mehr auf größeren Bildschirmen */
