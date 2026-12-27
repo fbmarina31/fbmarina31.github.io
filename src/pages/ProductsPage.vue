@@ -1,155 +1,184 @@
 <template>
-  <q-page padding>
-    <div class="q-pa-md text-weight-light">Interesse an unseren Produkten? <br> Kontaktiere uns gerne über unsere Kontaktoptionen.</div>
-    <div class="q-px-md text-caption text-grey-7">
-      Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.
-    </div>
-    <q-select class="q-pl-md q-pt-sm" borderless v-model="selectedCategory" :options="categories" label="Kategorie" style="width: 335px;" />
-    <div class="q-pa-md row items-start q-gutter-md">
-      <q-card
-        flat
-        bordered
-        class="column"
-        style="width: 150px; min-height: 400px"
-        v-for="product in filteredProducts"
-        :key="productKey(product)"
-      >
-      <q-carousel
-  v-if="product.images && product.images.length > 1"
-  v-model="carouselModel[productKey(product)]"
-  arrows
-  control-color="grey-9"
-  infinite
-  swipeable
-  animated
-  height="150px"
-  class="bg-grey-3"
->
-<q-carousel-slide
-    v-for="(img, index) in product.images"
-    :key="index"
-    :name="img"
-    :img-src="img"
-    @click="openImageDialog(img, product.images)"
-    style="cursor: pointer;"
-  />
-</q-carousel>
+  <q-page class="products-page">
+    <div class="page-inner">
+      <div class="q-px-md q-pt-md text-body2 text-grey-8">
+        Etwas gefunden? Tippe auf <b>Anfragen</b> oder sammle mehrere Produkte mit dem
+        <q-icon name="favorite_border" /> auf deiner Merkliste.
+      </div>
 
-<img
-  v-else
-  :src="product.image"
-  style="width: 100%; height: 150px; object-fit: cover; cursor: pointer;"
-  @click="openImageDialog(product.image, product.images)"
-/>
+      <!-- Suche -->
+      <div class="q-px-md q-pt-md">
+        <q-input
+          v-model="search"
+          outlined
+          dense
+          clearable
+          debounce="200"
+          placeholder="Suchen, z. B. Taufe, Kerze oder W55"
+          class="search"
+        >
+          <template #prepend><q-icon name="search" /></template>
+        </q-input>
+      </div>
 
-        <q-list>
-          <q-item-section>
-            <q-item-label 
-              style="height: 40px; display: flex; align-items: center; justify-content: center;" 
-              class="text-text-subtitle2 text-weight-bold bg-grey-3 q-pa-xs text-center">
-              {{ product.title }}
-            </q-item-label>
-            <div class="row q-pa-xs q-mt-sm text-grey-9">
-              <div class="q-px-xs text-grey-9">Nr.</div>
-              <div class="q-px-xs text-weight-bold text-grey-9">{{ product.id }}</div>
+      <!-- Kategorien -->
+      <div v-show="!searchActive" class="chips q-px-md q-py-sm">
+        <button
+          v-for="cat in categories"
+          :key="cat"
+          type="button"
+          class="chip"
+          :class="{ active: cat === selectedCategory }"
+          @click="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      </div>
+
+      <div class="q-px-md q-pb-sm text-caption text-grey-7">
+        <template v-if="searchActive">
+          {{ filteredProducts.length }} Treffer für „{{ search }}“
+        </template>
+        <template v-else>{{ filteredProducts.length }} Produkte</template>
+        · Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.
+      </div>
+
+      <!-- Produktraster -->
+      <div class="grid q-px-md q-pb-xl">
+        <div v-for="product in filteredProducts" :key="productKey(product)" class="card">
+          <div class="img-wrap" @click="openDetail(product)">
+            <img :src="product.image" :alt="product.title" loading="lazy" />
+            <span v-if="imagesOf(product).length > 1" class="multi">
+              <q-icon name="photo_library" size="14px" /> {{ imagesOf(product).length }}
+            </span>
+            <q-btn
+              round
+              dense
+              unelevated
+              class="heart"
+              :icon="wishlist.has(productKey(product)) ? 'favorite' : 'favorite_border'"
+              :text-color="wishlist.has(productKey(product)) ? 'pink-6' : 'grey-8'"
+              :aria-label="wishlist.has(productKey(product)) ? 'Von Merkliste entfernen' : 'Merken'"
+              @click.stop="wishlist.toggle(product)"
+            />
+          </div>
+          <div class="info" @click="openDetail(product)">
+            <div class="title">{{ product.title.trim() }}</div>
+            <div class="row items-baseline justify-between q-mt-xs">
+              <span class="nr">Nr. {{ product.id }}</span>
+              <span class="price">{{ formatPrice(product.price) }}</span>
             </div>
-            <div class="row q-pa-xs text-grey-9">
-              <div class="q-px-xs text-grey-9">Preis</div>
-              <div class="q-px-xs text-weight-bold text-grey-9">{{ product.price }} €</div>
-            </div>
-            <div v-if="product.size" class="row q-pa-xs text-grey-9">
-              <div class="q-px-xs text-grey-9">Maße</div>
-              <div class="q-px-xs text-weight-bold text-grey-9">{{ product.size }} cm</div>
-            </div>
-            <div class="row q-pa-xs text-grey-9">
-              <div class="q-px-xs text-grey-9">Beschreibung</div>
-              <div class="q-px-xs text-weight-bold text-grey-9">
-                {{ product.description }}
-              </div>
-            </div>
-          </q-item-section>
-        </q-list>
-        <q-space />
-        <div class="row no-wrap items-center q-pa-xs">
-          <q-btn
-            flat
-            round
-            dense
-            :icon="wishlist.has(productKey(product)) ? 'favorite' : 'favorite_border'"
-            :color="wishlist.has(productKey(product)) ? 'pink-6' : 'grey-7'"
-            @click="wishlist.toggle(product)"
-          >
-            <q-tooltip>{{ wishlist.has(productKey(product)) ? 'Von Merkliste entfernen' : 'Merken' }}</q-tooltip>
-          </q-btn>
+          </div>
           <q-btn
             outline
             dense
             no-caps
             color="grey-9"
             label="Anfragen"
-            class="col q-ml-xs"
-            style="border-radius: 6px"
+            class="inquire"
             @click="inquire(product)"
           />
         </div>
-      </q-card>
+      </div>
+
+      <div v-if="loaded && filteredProducts.length === 0" class="text-center text-grey-7 q-pa-xl">
+        Leider nichts gefunden. Schreib uns trotzdem gern – vieles fertigen wir auch auf Wunsch an.
+      </div>
     </div>
 
+    <!-- Detailansicht -->
     <q-dialog
-  v-model="dialogVisible"
-  transition-show="fade"
-  transition-hide="fade"
-  @hide="dialogImage = undefined"
->
-  <q-card
-    class="bg-white q-pa-none"
-    style="
-      width: 90vw;
-      max-width: 600px;
-      aspect-ratio: 1 / 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    "
-  >
-    <!-- Close-Button oben rechts -->
-    <q-btn
-      flat
-      round
-      icon="close"
-      color="grey-7"
-      class="absolute-top-right q-ma-sm z-top"
-      @click="dialogVisible = false"
-    />
-<q-carousel
-  v-if="dialogImages.length > 1"
-  v-model="dialogImage"
-  arrows
-  control-color="grey-9"
-  infinite
-  animated
-  swipeable
-  style="width: 100%; height: 100%;"
-  >
-  <q-carousel-slide
-    v-for="(img, index) in dialogImages"
-    :key="index"
-    :name="img"
-    :img-src="img"
-    @click="dialogImage && openImageDialog(dialogImage, dialogImages)"
-    />
-</q-carousel>
-<q-img
-  v-else
-    :src="dialogImage"
-    spinner-color="primary"
-    style="width: 100%; height: 100%; object-fit: cover;"
-    class="rounded-borders"
-    @click="dialogImage && openImageDialog(dialogImage, dialogImages)"
-    />
-  </q-card>
-</q-dialog>
+      :model-value="!!detail"
+      :maximized="$q.screen.lt.sm"
+      transition-show="slide-up"
+      transition-hide="slide-down"
+      @hide="closeDetail"
+    >
+      <q-card v-if="detail" class="detail">
+        <div class="detail-media">
+          <q-carousel
+            v-if="imagesOf(detail).length > 1"
+            v-model="detailSlide"
+            swipeable
+            animated
+            infinite
+            arrows
+            navigation
+            control-color="grey-9"
+            class="detail-carousel"
+          >
+            <q-carousel-slide
+              v-for="img in imagesOf(detail)"
+              :key="img"
+              :name="img"
+              :img-src="img"
+            />
+          </q-carousel>
+          <img v-else :src="detail.image" :alt="detail.title" class="detail-img" />
+          <q-btn
+            round
+            dense
+            unelevated
+            icon="close"
+            class="detail-close"
+            aria-label="Schließen"
+            @click="detail = null"
+          />
+        </div>
+
+        <q-card-section>
+          <div class="text-h6 text-grey-9">{{ detail.title.trim() }}</div>
+          <div class="row items-baseline justify-between q-mt-xs">
+            <span class="text-grey-7">Nr. {{ detail.id }}</span>
+            <span class="text-h6 text-grey-9">{{ formatPrice(detail.price) }}</span>
+          </div>
+
+          <q-list dense class="q-mt-md">
+            <q-item v-if="detail.size" class="q-px-none">
+              <q-item-section class="text-grey-7 label">Maße</q-item-section>
+              <q-item-section>{{ detail.size }} cm</q-item-section>
+            </q-item>
+            <q-item v-if="detail.description" class="q-px-none">
+              <q-item-section class="text-grey-7 label">Beschreibung</q-item-section>
+              <q-item-section>{{ detail.description }}</q-item-section>
+            </q-item>
+          </q-list>
+        </q-card-section>
+
+        <q-card-actions class="q-px-md q-pb-md column items-stretch q-gutter-sm">
+          <q-btn
+            unelevated
+            no-caps
+            size="lg"
+            color="grey-9"
+            label="Anfragen"
+            icon="chat_bubble_outline"
+            class="rounded"
+            @click="inquire(detail)"
+          />
+          <div class="row q-gutter-sm no-wrap q-ml-none">
+            <q-btn
+              outline
+              no-caps
+              color="grey-9"
+              class="col rounded"
+              :icon="wishlist.has(productKey(detail)) ? 'favorite' : 'favorite_border'"
+              :label="wishlist.has(productKey(detail)) ? 'Gemerkt' : 'Merken'"
+              @click="wishlist.toggle(detail)"
+            />
+            <q-btn
+              outline
+              no-caps
+              color="grey-9"
+              class="col rounded"
+              icon="share"
+              label="Teilen"
+              @click="share(detail)"
+            />
+          </div>
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
 
     <ContactChooserDialog
       v-model="chooserOpen"
@@ -160,66 +189,320 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { copyToClipboard, useQuasar } from 'quasar';
 import ContactChooserDialog from 'components/ContactChooserDialog.vue';
-import { productKey, productLine, useWishlist } from 'src/composables/useWishlist';
+import { formatPrice, productKey, productLine, useWishlist } from 'src/composables/useWishlist';
 
 interface Product {
   id: string;
   title: string;
   price: number | string;
-  size: string;
-  description: string;
-  image: string;            // Default image
-  images?: string[];        // Optionales Bilder-Array
-  categories: string[];
+  size?: string | number;
+  description?: string;
+  image: string; // Hauptbild
+  images?: string[]; // optionale weitere Bilder
+  categories: string; // eine oder mehrere Kategorien, kommagetrennt
 }
 
-const carouselModel = ref<Record<string, string>>({});
-const products = ref<Product[]>([]);
-const categories = ref<string[]>([]);
-const selectedCategory = ref<string | null>(null);
-const filteredProducts = computed(() => {
-  if (!selectedCategory.value) return products.value;
-  return products.value.filter((product) => product.categories.includes(selectedCategory.value!));
-});
-
-onMounted(async () => {
-  await fetch('./products.json')
-    .then((response) => response.json())
-    .then((data) => {
-      products.value = data.products;
-      categories.value = data.categories;
-      selectedCategory.value = data.defaultCategory;
-
-      // Setze Default-Image für Carousel (damit gleich angezeigt wird)
-      data.products.forEach((product: Product) => {
-        carouselModel.value[productKey(product)] = product.image;
-      });
-    });
-});
-
-
+const $q = useQuasar();
+const route = useRoute();
+const router = useRouter();
 const wishlist = useWishlist();
 
+const products = ref<Product[]>([]);
+const categories = ref<string[]>([]);
+const selectedCategory = ref<string>('');
+const search = ref<string | null>('');
+const loaded = ref(false);
+
+const searchActive = computed(() => (search.value ?? '').trim().length > 0);
+
+function normalize(s: string | number | null | undefined) {
+  return String(s ?? '').toLowerCase();
+}
+
+const filteredProducts = computed(() => {
+  if (searchActive.value) {
+    const terms = normalize(search.value).trim().split(/\s+/);
+    return products.value.filter((p) => {
+      const haystack = normalize(`${p.id} ${p.title} ${p.description} ${p.categories}`);
+      return terms.every((t) => haystack.includes(t));
+    });
+  }
+  return products.value.filter((p) => p.categories.includes(selectedCategory.value));
+});
+
+function imagesOf(p: Product) {
+  return p.images && p.images.length > 1 ? p.images : [p.image];
+}
+
+function selectCategory(cat: string) {
+  selectedCategory.value = cat;
+  void router.replace({ query: { ...route.query, kat: cat } });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---------- Detailansicht ----------
+const detail = ref<Product | null>(null);
+const detailSlide = ref('');
+// true, wenn die Detailansicht einen eigenen Verlaufseintrag hat (Zurück-Taste schließt sie dann)
+let pushedDetail = false;
+
+function openDetail(p: Product) {
+  detail.value = p;
+  detailSlide.value = imagesOf(p)[0] ?? '';
+  if (route.query.nr !== p.id) {
+    pushedDetail = true;
+    void router.push({ query: { ...route.query, nr: p.id } });
+  }
+}
+
+function closeDetail() {
+  detail.value = null;
+  if (!route.query.nr) return;
+  if (pushedDetail) {
+    pushedDetail = false;
+    router.back();
+  } else {
+    // Seite wurde direkt über einen Produktlink geöffnet
+    const query = { ...route.query };
+    delete query.nr;
+    void router.replace({ query });
+  }
+}
+
+function productUrl(p: Product) {
+  return `${window.location.origin}/#/products?nr=${encodeURIComponent(p.id)}`;
+}
+
+async function share(p: Product) {
+  const url = productUrl(p);
+  const title = `${p.title.trim()} – LuMia kreativ`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, url });
+    } catch {
+      // Teilen abgebrochen
+    }
+    return;
+  }
+  try {
+    await copyToClipboard(url);
+    $q.notify({ message: 'Link kopiert', color: 'grey-9', timeout: 1500 });
+  } catch {
+    $q.notify({ message: url, color: 'grey-9', timeout: 5000 });
+  }
+}
+
+// Link mit ?nr=... direkt öffnen (auch bei Vor/Zurück im Browser)
+watch(
+  () => route.query.nr,
+  (nr) => {
+    if (!nr) {
+      pushedDetail = false;
+      detail.value = null; // z. B. Zurück-Taste
+      return;
+    }
+    if (!loaded.value) return;
+    if (detail.value?.id === nr) return;
+    const p = products.value.find((x) => x.id === nr);
+    if (p) openDetail(p);
+  },
+);
+
+// ---------- Anfragen ----------
 const chooserOpen = ref(false);
 const inquiryMessage = ref('');
 const inquirySubject = ref('');
 function inquire(product: Product) {
   inquiryMessage.value =
-    `ich interessiere mich für:\n${productLine(product)}\n\n` +
-    'Wünsche / Personalisierung:\n';
+    `ich interessiere mich für:\n${productLine(product)}\n\n` + 'Wünsche / Personalisierung:\n';
   inquirySubject.value = `Anfrage Nr. ${product.id} – lumiakreativ.de`;
   chooserOpen.value = true;
 }
 
-const dialogImages = ref<string[]>([]);
-const dialogImage = ref<string | undefined>();
-const dialogVisible = ref(false);
-function openImageDialog(imageUrl: string, images?: string[]){
-  dialogImages.value = images && images.length > 1 ? images : [imageUrl];
-  dialogImage.value = imageUrl;
-  dialogVisible.value = true;
+// ---------- Daten laden ----------
+onMounted(async () => {
+  const data = await fetch('./products.json').then((r) => r.json());
+  products.value = (data.products as Product[]).map((p) => ({ ...p, id: String(p.id) }));
+  categories.value = data.categories;
+
+  const kat = typeof route.query.kat === 'string' ? route.query.kat : '';
+  selectedCategory.value = categories.value.includes(kat) ? kat : data.defaultCategory;
+  loaded.value = true;
+
+  const nr = route.query.nr;
+  if (typeof nr === 'string') {
+    const p = products.value.find((x) => x.id === nr);
+    if (p) openDetail(p);
+  }
+});
+</script>
+
+<style scoped lang="scss">
+.page-inner {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-</script>
+.search {
+  max-width: 480px;
+}
+
+/* Kategorien als wischbare Leiste */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid #bdbdbd;
+  background: #fff;
+  color: #424242;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  &.active {
+    background: #212121;
+    border-color: #212121;
+    color: #fff;
+  }
+}
+
+/* Produktraster: 2 Spalten auf dem Handy, mehr auf größeren Bildschirmen */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px 12px;
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eeeeee;
+  cursor: pointer;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+  }
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.heart {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.multi {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.info {
+  padding: 8px 2px 6px;
+  cursor: pointer;
+  flex: 1;
+}
+.title {
+  font-weight: 500;
+  color: #212121;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nr {
+  font-size: 12px;
+  color: #757575;
+}
+.price {
+  font-weight: 700;
+  color: #212121;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+.inquire,
+.rounded {
+  border-radius: 8px;
+}
+
+/* Detailansicht */
+.detail {
+  width: 100%;
+  max-width: 560px;
+  @media (min-width: 600px) {
+    border-radius: 12px;
+  }
+}
+.detail-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #eeeeee;
+}
+.detail-carousel,
+.detail-img {
+  width: 100%;
+  height: 100%;
+}
+.detail-carousel {
+  background: #eeeeee;
+}
+.detail-img {
+  object-fit: cover;
+  display: block;
+}
+.detail-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 2;
+}
+.label {
+  max-width: 110px;
+}
+</style>
