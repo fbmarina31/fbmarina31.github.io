@@ -2,7 +2,7 @@
   <q-page class="about">
     <!-- Einstieg mit Foto -->
     <section class="intro">
-      <img src="/logo/aboutus.png" alt="Fabienne und Franzi von LuMia kreativ" class="photo" />
+      <img src="/images/ueber_uns.jpg" alt="Fabienne und Franzi von LuMia kreativ" class="photo" />
       <div class="intro-text">
         <h1 class="page-title">Über uns</h1>
         <p class="lead">
@@ -124,19 +124,17 @@ const crafts: { title: string; text: string; image: string; cats: string[] }[] =
 /* Einstieg */
 .intro {
   display: grid;
-  grid-template-columns: 120px 1fr;
   gap: 16px;
   align-items: center;
   @media (min-width: 700px) {
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 380px 1fr;
     gap: 40px;
   }
 }
 .photo {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: top;
   border-radius: 12px;
 }
 .intro-text {

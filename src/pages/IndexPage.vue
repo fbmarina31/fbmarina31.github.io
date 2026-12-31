@@ -112,7 +112,7 @@
 
     <!-- Über uns -->
     <section class="home-block about">
-      <img src="/logo/aboutus.png" alt="Fabienne und Franzi von LuMia kreativ" class="about-img" />
+      <img src="/images/ueber_uns.jpg" alt="Fabienne und Franzi von LuMia kreativ" class="about-img" />
       <div class="about-text">
         <h2 class="block-title">Hallo, wir sind Fabienne und Franzi</h2>
         <p>
@@ -462,19 +462,17 @@ onMounted(async () => {
 /* Über uns */
 .about {
   display: grid;
-  grid-template-columns: 120px 1fr;
   gap: 16px;
   align-items: center;
   @media (min-width: 800px) {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 340px 1fr;
     gap: 32px;
   }
 }
 .about-img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: top;
   border-radius: 12px;
 }
 .about-text {
