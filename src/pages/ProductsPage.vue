@@ -21,7 +21,7 @@
         </q-input>
       </div>
 
-      <!-- Kategorien -->
+      <!-- Kategorien: Leiste = nur eine, Button „Kategorien“ = mehrere -->
       <div v-show="!searchActive" class="chip-bar q-py-sm">
         <button type="button" class="chip chip-all" @click="catSheetOpen = true">
           <q-icon name="tune" size="18px" />
@@ -38,7 +38,7 @@
             class="chip"
             :class="{ active: isSelected(cat) }"
             :aria-pressed="isSelected(cat)"
-            @click="toggleCategory(cat)"
+            @click="selectSingleCategory(cat)"
           >
             <q-icon v-if="isSelected(cat)" name="check" size="16px" />
             {{ cat }}
@@ -213,7 +213,7 @@
               <q-checkbox
                 :model-value="isSelected(cat)"
                 color="primary"
-                @update:model-value="toggleCategory(cat, false)"
+                @update:model-value="toggleCategory(cat)"
               />
             </q-item-section>
             <q-item-section>{{ cat }}</q-item-section>
@@ -332,13 +332,20 @@ function setCategories(cats: string[]) {
   });
 }
 
-function toggleCategory(cat: string, scrollUp = true) {
+// Wischbare Leiste: immer nur eine Kategorie; nochmal antippen zeigt wieder alle Produkte
+function selectSingleCategory(cat: string) {
+  const isOnlySelection = isSelected(cat) && selectedCategories.value.length === 1;
+  setCategories(isOnlySelection ? [] : [cat]);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Kategorien-Fenster: Mehrfachauswahl
+function toggleCategory(cat: string) {
   setCategories(
     isSelected(cat)
       ? selectedCategories.value.filter((c) => c !== cat)
       : [...selectedCategories.value, cat],
   );
-  if (scrollUp) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ---------- Detailansicht ----------
